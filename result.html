@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>📊 Campaign Budget Predictor</h2>
+    <a href="/" class="back">← New Prediction</a>
+</header>
+
+<div class="card result-card">
+        <div class="value">${{ budget | float | round(2) }}</div>
+        <div class="meta">Estimated budget</div>
+        <div class="range">Suggested range: <strong>${{ low }} — ${{ high }}</strong></div>
+        <div class="result-actions" style="margin-top:12px">
+          <button id="copy" class="btn small">Copy</button>
+          <a href="/" class="btn ghost small">New prediction</a>
+        </div>
+      </div>
+
+</body>
+</html>

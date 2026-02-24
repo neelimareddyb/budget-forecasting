@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campaign Budget Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Templates/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app">
+    <aside class="sidebar">
+      <div class="logo">📈 <span>Budget</span></div>
+      <nav class="side-nav">
+        <a class="active">Dashboard</a>
+        <a>Predictions</a>
+        <a>Settings</a>
+      </nav>
+      <div class="side-footer">v1.0</div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="search">Campaign Budget Predictor</div>
+        <div class="actions">
+          <button id="themeToggle" class="btn small ghost" title="Toggle theme">Theme</button>
+          <button id="debugToggle" class="btn small ghost" title="Toggle debug JSON">JSON</button>
+          <div class="user">👤 Admin</div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="left-col">
+          <div class="card form-card">
+            <h3>New Prediction</h3>
+            <form id="predict-form" action="/predict" method="post" novalidate>
+              <div class="grid">
+                <label>Prior Visits (30d)<input name="prior_visits" type="number" min="0" value="0" required></label>
+                <label>Prior Spend (180d)<input name="prior_spend" type="number" min="0" step="0.01" value="0" required></label>
+                <label>Treatment (0/1)<input name="treatment" type="number" min="0" max="1" value="0" required></label>
+                <label>Impressions<input name="impressions" type="number" min="0" value="0" required></label>
+                <label>Clicks<input name="clicks" type="number" min="0" value="0" required></label>
+                <label>Conversions<input name="conversion" type="number" min="0" value="0" required></label>
+                <label>Revenue<input name="revenue" type="number" min="0" step="0.01" value="0" required></label>
+              </div>
+
+              <div class="form-actions">
+                <button id="submit-btn" class="btn primary" type="submit">Predict</button>
+                <button id="sample-btn" class="btn ghost small" type="button">Load sample</button>
+                <button id="reset-btn" class="btn ghost" type="button">Reset</button>
+                <label class="mock-toggle" style="margin-left:8px"><input type="checkbox" name="use_mock" id="use_mock" value="1"> Dev mock</label>
+                <div id="spinner" class="spinner" aria-hidden="true" hidden></div>
+              </div>
+              <div id="form-error" class="form-error" hidden></div>
+            </form>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-title">Last prediction</div>
+              <div class="kpi-value" id="kpi-last">—</div>
+              <svg id="sparkline" width="140" height="40" style="margin-top:10px"></svg>
+            </div>
+            <div class="kpi">
+              <div class="kpi-title">Confidence</div>
+              <div class="kpi-value" id="kpi-confidence">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-title">History</div>
+              <div class="kpi-value" id="kpi-count">0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mid-col">
+          <div class="card chart-card">
+            <div class="card-header"><h4>Prediction Trend</h4></div>
+            <canvas id="trendChart" height="140"></canvas>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header"><h4>Budget Breakdown</h4></div>
+            <canvas id="breakdownChart" height="140"></canvas>
+          </div>
+        </section>
+
+        <section class="right-col">
+          <div class="card result-card" id="result-card">
+            <div class="result-label">Estimated Budget</div>
+            <div class="result-value" id="pred-value">—</div>
+            <div class="result-meta" id="pred-meta">—</div>
+            <div class="confidence small">Confidence: <span id="confidence-score">—</span>
+              <div class="bar-bg" style="margin-left:8px"><div class="bar" style="width:0%"></div></div>
+            </div>
+            <div class="actions-row">
+              <button id="copy-btn" class="btn small">Copy</button>
+              <button id="clear-history-btn" class="btn small ghost">Clear</button>
+            </div>
+          </div>
+
+          <div class="card history-card">
+            <div class="card-header"><h4>Recent Predictions</h4></div>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+
+          <div class="card debug-card" id="debug-card" hidden>
+            <div class="card-header"><h4>Last JSON</h4></div>
+            <pre id="last-json" style="white-space:pre-wrap;word-break:break-word;margin:0;font-size:0.85rem;color:var(--muted)"></pre>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">© Campaign Budget Predictor</footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+  <div id="toast" class="toast" hidden aria-live="polite"></div>
+</body>
+</html>
